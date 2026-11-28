@@ -1,58 +1,98 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# Payroll & Personnel Management System
 
-## About Laravel
+A web-based Payroll and Personnel Management System built with Laravel to manage company branches, departments, job titles, employees, and monthly salaries.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Branch Management:** Create and manage company branches.
+- **Department Management:** Organize departments under each branch.
+- **Job Title Management:** Manage job titles for different branches.
+- **Employee Management:** Add, update, view, and manage employee records.
+- **Employee Photo Upload:** Upload and store employee profile photos.
+- **User Authentication:** Login and logout functionality.
+- **Role-Based Access Control:** Separate Admin and Salary Editor permissions.
+- **Salary Month Management:** Open and close salary months.
+- **Salary Management:** Enter and manage employee salaries for open salary months.
+- **Employee Search:** Search and filter employees by name, branch, department, and salary month.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Technologies Used
 
-## Learning Laravel
+- PHP
+- Laravel
+- MySQL
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap 5
+- Git & GitHub
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Installation
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. Clone the repository:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+   ```bash
+   git clone https://github.com/Mariamtaha422/payroll-system.git
+   ```
 
-## Agentic Development
+2. Navigate to the project directory:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+   ```bash
+   cd payroll-system
+   ```
 
-```bash
-composer require laravel/boost --dev
+3. Install PHP dependencies:
 
-php artisan boost:install
-```
+   ```bash
+   composer install
+   ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+4. Create your environment file:
 
-## Contributing
+   ```bash
+   cp .env.example .env
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+5. Configure your MySQL database in the `.env` file.
 
-## Code of Conduct
+6. Generate the application key:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```bash
+   php artisan key:generate
+   ```
 
-## Security Vulnerabilities
+7. Run database migrations:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   ```bash
+   php artisan migrate
+   ```
 
-## License
+8. Create the storage link:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```bash
+   php artisan storage:link
+   ```
+
+9. Install frontend dependencies:
+
+   ```bash
+   npm install
+   npm run build
+   ```
+
+10. Start the development server:
+
+    ```bash
+    php artisan serve
+    ```
+
+## Developer
+
+**Mariam Taha**
+
+- GitHub: https://github.com/Mariamtaha422
+- LinkedIn: https://linkedin.com/in/mariam-taha-72a047294
+
+---
+
+This project was developed as a practical web development project to apply Laravel, database relationships, CRUD operations, authentication, and role-based access control.
