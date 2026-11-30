@@ -104,7 +104,7 @@
         {{-- Sidebar --}}
         <aside class="sidebar p-3">
 
-            <a href="{{ session('loginRole') == 'adminRole' ? route('admin.index') : route('salaryEditor.months') }}"
+            <a href="{{ session('loginRole') == 'adminRole' ? route('admin.index') : route('salaryEditor.index') }}"
                class="text-white text-decoration-none fs-4 fw-bold d-block mb-4">
                 Payroll System
             </a>
@@ -162,7 +162,7 @@
                 @elseif (session('loginRole') == 'salaryEditorRole')
 
                     <li class="nav-item">
-                        <a href="{{ route('salaryEditor.months') }}" class="nav-link">
+                        <a href="{{ route('salaryEditor.index') }}" class="nav-link">
                             Salary Editor
                         </a>
                     </li>

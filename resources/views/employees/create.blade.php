@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('content')
@@ -19,6 +18,21 @@
             <label class="form-label">Phone</label>
             <input type="text" name="phone" class="form-control" value="{{ old('phone') }}">
             @error('phone') <div class="text-danger">{{ $message }}</div> @enderror
+        </div>
+
+        {{-- Employee Email --}}
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input
+                type="email"
+                name="email"
+                class="form-control"
+                value="{{ old('email') }}"
+                placeholder="Enter Employee Email"
+            >
+            @error('email')
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
         </div>
 
         <div class="mb-3">

@@ -82,6 +82,14 @@
                     <td>
                         <div class="d-flex gap-2">
 
+                            {{-- View Month Salaries --}}
+                            <a
+                                href="{{ route('salaryMonths.salaries', $month->id) }}"
+                                class="btn btn-primary"
+                            >
+                                View Salaries
+                            </a>
+
                             {{-- Open / Close Month --}}
                             <form
                                 action="{{ route('salaryMonths.toggleStatus', $month->id) }}"

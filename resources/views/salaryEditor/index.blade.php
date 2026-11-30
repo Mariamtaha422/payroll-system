@@ -48,7 +48,7 @@
 
             <div class="card-body p-4">
 
-                <form action="{{ route('salaryEditor.index', ['salaryMonth' => $selectedMonthId]) }}" method="GET">
+                <form action="{{ route('salaryEditor.index') }}" method="GET">
 
                     <div class="row g-3 align-items-end">
 
@@ -192,7 +192,7 @@
                                 </button>
 
                                 <a
-                                    href="{{ route('salaryEditor.index', ['salaryMonth' => $selectedMonthId]) }}"
+                                    href="{{ route('salaryEditor.index') }}"
                                     class="btn btn-light border px-4"
                                 >
                                     Reset

@@ -14,42 +14,30 @@ use Illuminate\Validation\Rule;
 
 class SalaryEditorController extends Controller
 {
-    // عرض شهور المرتبات المفتوحة
-    public function months()
-    {
-        $salaryMonths = SalaryMonth::where('openned', true)
-            ->withCount('empSalaries')
-            ->get();
-
-        return view('salaryEditor.months', compact('salaryMonths'));
-    }
-
-
     // عرض الموظفين والبحث حسب الشهر المختار
-    public function index(Request $request, $salaryMonth = null)
+    public function index(Request $request)
     {
         // شهور المرتبات المفتوحة فقط
         $salaryMonths = SalaryMonth::where('openned', true)->get();
 
-        // تحديد الشهر المختار
-        $requestedMonthId = $salaryMonth ?? $request->input(
+        // تحديد الشهر المختار أو أول شهر مفتوح
+        $requestedMonthId = $request->input(
             'salaryMonthID',
             $salaryMonths->first()?->id
         );
 
-        // التأكد من أن الشهر المختار مفتوح وموجود
+        // التأكد من أن الشهر المختار مفتوح
         $selectedMonth = $salaryMonths->firstWhere(
             'id',
             (int) $requestedMonthId
         );
 
+        // لو الشهر المختار غير موجود أو مغلق، نختار أول شهر مفتوح
         if (!$selectedMonth) {
-            return redirect()
-                ->route('salaryEditor.months')
-                ->with('error', 'Please choose an open salary month.');
+            $selectedMonth = $salaryMonths->first();
         }
 
-        $selectedMonthId = $selectedMonth->id;
+        $selectedMonthId = $selectedMonth?->id;
 
         // قوائم الفلاتر
         $branches = Branch::orderBy('branchName')->get();
@@ -57,7 +45,6 @@ class SalaryEditorController extends Controller
         $departments = Department::orderBy('departmentName')->get();
 
         $jobTitles = JobTitle::orderBy('jobName')->get();
-
 
         // استعلام الموظفين مع تحميل المرتبات المحفوظة للشهر المختار
         $employeesQuery = Employee::with([
@@ -70,7 +57,6 @@ class SalaryEditorController extends Controller
             }
         ]);
 
-
         // البحث باسم الموظف
         if ($request->filled('name')) {
             $employeesQuery->where(
@@ -80,27 +66,23 @@ class SalaryEditorController extends Controller
             );
         }
 
-
         // فلترة الفرع
         if ($request->filled('branch_id')) {
             $employeesQuery->where('branch_id', $request->branch_id);
         }
-
 
         // فلترة القسم
         if ($request->filled('department_id')) {
             $employeesQuery->where('department_id', $request->department_id);
         }
 
-
         // فلترة الوظيفة
         if ($request->filled('job_title_id')) {
             $employeesQuery->where('job_title_id', $request->job_title_id);
         }
 
-
         // عرض الموظفين الذين ليس لديهم مرتب محفوظ في الشهر المختار
-        if ($request->boolean('has_no_salary')) {
+        if ($request->boolean('has_no_salary') && $selectedMonthId) {
             $employeesQuery->whereDoesntHave(
                 'empSalaries',
                 function ($query) use ($selectedMonthId) {
@@ -109,10 +91,8 @@ class SalaryEditorController extends Controller
             );
         }
 
-
         // تنفيذ الاستعلام
         $employees = $employeesQuery->get();
-
 
         return view('salaryEditor.index', compact(
             'employees',
@@ -123,7 +103,6 @@ class SalaryEditorController extends Controller
             'selectedMonthId'
         ));
     }
-
 
     // حفظ مرتبات الموظفين
     public function store(Request $request)
@@ -144,7 +123,6 @@ class SalaryEditorController extends Controller
             ],
         ]);
 
-
         // التأكد من أن أرقام الموظفين موجودة بالفعل
         $employeeIds = array_keys($validated['salaries']);
 
@@ -161,8 +139,7 @@ class SalaryEditorController extends Controller
                 ->withInput();
         }
 
-
-        // حفظ المرتبات
+        // حفظ المرتبات بدون تكرار سجل الموظف في نفس الشهر
         DB::transaction(function () use ($validated) {
 
             foreach ($validated['salaries'] as $employeeId => $salaryAmount) {
@@ -177,9 +154,7 @@ class SalaryEditorController extends Controller
                     ]
                 );
             }
-
         });
-
 
         // الاحتفاظ بفلاتر البحث بعد الحفظ
         $filters = $request->only([
@@ -190,12 +165,10 @@ class SalaryEditorController extends Controller
             'has_no_salary',
         ]);
 
+        $filters['salaryMonthID'] = $validated['salaryMonthID'];
 
         return redirect()
-            ->route('salaryEditor.index', array_merge(
-                ['salaryMonth' => $validated['salaryMonthID']],
-                $filters
-            ))
+            ->route('salaryEditor.index', $filters)
             ->with('success', 'All employee salaries saved successfully.');
     }
 }

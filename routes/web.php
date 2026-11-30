@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\BranchController;
@@ -10,7 +9,9 @@ use App\Http\Controllers\systemLogin;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\SalaryEditorController;
 use App\Http\Controllers\SalaryMonthController;
+use App\Exports\MonthlySalariesExport;
 use Illuminate\Support\Facades\Route;
+use Maatwebsite\Excel\Facades\Excel;
 
 
 // Welcome Page
@@ -65,23 +66,44 @@ Route::middleware('AdminRole')->group(function () {
     Route::delete('/salaryMonths/{id}', [SalaryMonthController::class, 'destroy'])
         ->name('salaryMonths.destroy');
 
+
+    // View Salaries of a Selected Month
+    Route::get('/salaryMonths/{id}/salaries', [SalaryMonthController::class, 'salaries'])
+        ->name('salaryMonths.salaries');
+
+
+    // Send Salary Email to One Employee
+    Route::post(
+        '/salaryMonths/{monthID}/employees/{employeeID}/send-email',
+        [SalaryMonthController::class, 'sendEmployeeSalaryEmail']
+    )->name('salaryMonths.sendEmployeeSalaryEmail');
+
+
+    // Send Salary Emails to All Employees
+    Route::post(
+        '/salaryMonths/{monthID}/send-all-emails',
+        [SalaryMonthController::class, 'sendAllSalaryEmails']
+    )->name('salaryMonths.sendAllSalaryEmails');
+
+
+    // Export Monthly Salaries to Excel
+    Route::get('/salaryMonths/{id}/export', function ($id) {
+
+        return Excel::download(
+            new MonthlySalariesExport($id),
+            'Monthly-Salaries-' . $id . '.xlsx'
+        );
+
+    })->name('salaryMonths.export');
+
 });
 
 
 // Salary Editor Routes
 Route::middleware('SalaryEditorRole')->group(function () {
 
-    // Redirect old URL to Salary Months page
-    Route::get('/salaryEditor', function () {
-        return redirect()->route('salaryEditor.months');
-    });
-
-    // Display Open Salary Months
-    Route::get('/salaryEditor/months', [SalaryEditorController::class, 'months'])
-        ->name('salaryEditor.months');
-
-    // Display Employees for Selected Salary Month
-    Route::get('/salaryEditor/{salaryMonth}/employees', [SalaryEditorController::class, 'index'])
+    // Display Employee Search
+    Route::get('/salaryEditor', [SalaryEditorController::class, 'index'])
         ->name('salaryEditor.index');
 
     // Save Employee Salaries

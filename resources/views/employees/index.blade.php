@@ -26,6 +26,7 @@
                     <th>Photo</th>
                     <th>Name</th>
                     <th>Phone</th>
+                    <th>Email</th>
                     <th>Branch</th>
                     <th>Department</th>
                     <th>Job Title</th>
@@ -54,6 +55,7 @@
 
                         <td>{{ $employee->name }}</td>
                         <td>{{ $employee->phone }}</td>
+                        <td>{{ $employee->email ?? 'Not Added' }}</td>
                         <td>{{ $employee->branch?->branchName }}</td>
                         <td>{{ $employee->department?->departmentName }}</td>
                         <td>{{ $employee->jobTitle?->jobName }}</td>
@@ -79,7 +81,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="8" class="text-center">No Employees Found</td>
+                        <td colspan="9" class="text-center">No Employees Found</td>
                     </tr>
                 @endforelse
             </tbody>

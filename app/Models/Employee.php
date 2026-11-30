@@ -12,6 +12,7 @@ class Employee extends Model
     protected $fillable = [
         'name',
         'phone',
+        'email',
         'photo',
         'branch_id',
         'department_id',

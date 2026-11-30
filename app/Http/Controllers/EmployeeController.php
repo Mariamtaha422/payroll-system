@@ -24,6 +24,7 @@ class EmployeeController extends Controller
         return view('employees.index', compact('employees'));
     }
 
+
     // عرض صفحة إضافة موظف
     public function create()
     {
@@ -38,12 +39,20 @@ class EmployeeController extends Controller
         ));
     }
 
+
     // حفظ موظف جديد
     public function store(Request $request)
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'phone' => 'required|string|max:20',
+
+            'email' => [
+                'nullable',
+                'email',
+                'max:255',
+                'unique:employees,email',
+            ],
 
             'photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
 
@@ -79,6 +88,7 @@ class EmployeeController extends Controller
             ->with('success', 'Employee added successfully.');
     }
 
+
     // عرض بيانات موظف واحد
     public function show(Employee $employee)
     {
@@ -90,6 +100,7 @@ class EmployeeController extends Controller
 
         return view('employees.show', compact('employee'));
     }
+
 
     // عرض صفحة تعديل موظف
     public function edit(Employee $employee)
@@ -106,12 +117,21 @@ class EmployeeController extends Controller
         ));
     }
 
+
     // تحديث بيانات الموظف
     public function update(Request $request, Employee $employee)
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'phone' => 'required|string|max:20',
+
+            'email' => [
+                'nullable',
+                'email',
+                'max:255',
+                Rule::unique('employees', 'email')
+                    ->ignore($employee->id),
+            ],
 
             'photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
 
@@ -132,6 +152,7 @@ class EmployeeController extends Controller
 
         // لو المستخدم اختار صورة جديدة
         if ($request->hasFile('photo')) {
+
             // حذف الصورة القديمة من Storage
             if ($employee->photo) {
                 Storage::disk('public')->delete(
@@ -154,6 +175,7 @@ class EmployeeController extends Controller
         return redirect()->route('employees.index')
             ->with('success', 'Employee updated successfully.');
     }
+
 
     // حذف موظف
     public function destroy(Employee $employee)

@@ -44,7 +44,7 @@ class systemLogin extends Controller
 
             // Salary Editor Login
             if ($checkedUser->role == 'salaryEditorRole') {
-                return redirect()->route('salaryEditor.months');
+                return redirect()->route('salaryEditor.index');
             }
         }
 
