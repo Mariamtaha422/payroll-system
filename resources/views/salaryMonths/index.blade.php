@@ -1,10 +1,16 @@
-
 @extends('layouts.app')
 
-@section('content')
-<div class="container">
+@section('title', 'Salary Months')
 
-    <h2 class="mb-4">Salary Months</h2>
+@section('content')
+
+    {{-- Page Header --}}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Salary Months</h2>
+            <p class="text-muted mb-0">Manage employee salary months</p>
+        </div>
+    </div>
 
     {{-- Success Message --}}
     @if (session('success'))
@@ -20,149 +26,183 @@
         </div>
     @endif
 
-    {{-- Add Salary Month --}}
-    <div class="card mb-4">
-        <div class="card-header">
-            Add New Salary Month
+    {{-- Add New Salary Month --}}
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">Add New Salary Month</h5>
         </div>
 
         <div class="card-body">
+
             <form action="{{ route('salaryMonths.store') }}" method="POST">
                 @csrf
 
-                <div class="mb-3">
-                    <label class="form-label">Month Name</label>
+                <div class="row align-items-end">
 
-                    <input
-                        type="text"
-                        name="monthName"
-                        class="form-control"
-                        placeholder="MM/YYYY"
-                        value="{{ old('monthName') }}"
-                    >
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label fw-semibold">Month Name</label>
 
-                    @error('monthName')
-                        <div class="text-danger">{{ $message }}</div>
-                    @enderror
+                        <input
+                            type="text"
+                            name="monthName"
+                            class="form-control"
+                            placeholder="MM/YYYY"
+                            value="{{ old('monthName') }}"
+                        >
+
+                        @error('monthName')
+                            <div class="text-danger small mt-1">
+                                {{ $message }}
+                            </div>
+                        @enderror
+                    </div>
+
+                    <div class="col-md-auto">
+                        <button type="submit" class="btn btn-primary">
+                            + Add Month
+                        </button>
+                    </div>
+
                 </div>
-
-                <button type="submit" class="btn btn-primary">
-                    Add Month
-                </button>
             </form>
+
         </div>
     </div>
 
     {{-- Salary Months Table --}}
-    <table class="table table-bordered table-striped">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Month Name</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-        </thead>
+    <div class="card border-0 shadow-sm">
 
-        <tbody>
-            @forelse ($salaryMonths as $month)
-                <tr>
-                    <td>{{ $month->id }}</td>
+        <div class="card-body">
 
-                    <td>{{ $month->monthName }}</td>
+            @if ($salaryMonths->count() > 0)
 
-                    <td>
-                        @if ($month->openned)
-                            <span class="badge bg-success">Open</span>
-                        @else
-                            <span class="badge bg-danger">Closed</span>
-                        @endif
-                    </td>
+                <div class="table-responsive">
 
-                    <td>
-                        <div class="d-flex gap-2">
+                    <table class="table table-hover align-middle">
 
-                            {{-- View Month Salaries --}}
-                            <a
-                                href="{{ route('salaryMonths.salaries', $month->id) }}"
-                                class="btn btn-primary"
-                            >
-                                View Salaries
-                            </a>
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Month Name</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
 
-                            {{-- Open / Close Month --}}
-                            <form
-                                action="{{ route('salaryMonths.toggleStatus', $month->id) }}"
-                                method="POST"
-                            >
-                                @csrf
-                                @method('PATCH')
+                        <tbody>
 
-                                <button
-                                    type="submit"
-                                    class="btn {{ $month->openned ? 'btn-danger' : 'btn-success' }}"
-                                >
-                                    {{ $month->openned ? 'Close Month' : 'Open Month' }}
-                                </button>
-                            </form>
+                            @foreach ($salaryMonths as $month)
 
-                            {{-- Delete Month --}}
-                            <form
-                                action="{{ route('salaryMonths.destroy', $month->id) }}"
-                                method="POST"
-                                onsubmit="return confirm('Are you sure you want to delete this salary month?');"
-                            >
-                                @csrf
-                                @method('DELETE')
+                                <tr>
+                                    <td>{{ $month->id }}</td>
 
-                                <button type="submit" class="btn btn-outline-danger">
-                                    Delete
-                                </button>
-                            </form>
+                                    <td class="fw-semibold">
+                                        {{ $month->monthName }}
+                                    </td>
 
-                        </div>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="4" class="text-center">
-                        No Salary Months Found
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+                                    <td>
+                                        @if ($month->openned)
+                                            <span class="badge bg-success">Open</span>
+                                        @else
+                                            <span class="badge bg-danger">Closed</span>
+                                        @endif
+                                    </td>
 
-    {{ $salaryMonths->links() }}
+                                    <td>
+                                        <div class="d-flex gap-2 flex-wrap">
 
-</div>
+                                            {{-- View Month Salaries --}}
+                                            <a
+                                                href="{{ route('salaryMonths.salaries', $month->id) }}"
+                                                class="btn btn-sm btn-info text-white"
+                                            >
+                                                View Salaries
+                                            </a>
 
-<script>
-    setTimeout(function () {
-        let message = document.getElementById('successMessage');
+                                            {{-- Open / Close Month --}}
+                                            <form
+                                                action="{{ route('salaryMonths.toggleStatus', $month->id) }}"
+                                                method="POST"
+                                            >
+                                                @csrf
+                                                @method('PATCH')
 
-        if (message) {
-            message.style.transition = 'opacity 0.5s';
-            message.style.opacity = '0';
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-sm {{ $month->openned ? 'btn-danger' : 'btn-success' }}"
+                                                >
+                                                    {{ $month->openned ? 'Close Month' : 'Open Month' }}
+                                                </button>
+                                            </form>
 
-            setTimeout(function () {
-                message.remove();
-            }, 500);
-        }
-    }, 3000);
+                                            {{-- Delete Month --}}
+                                            <form
+                                                action="{{ route('salaryMonths.destroy', $month->id) }}"
+                                                method="POST"
+                                                onsubmit="return confirm('Are you sure you want to delete this salary month?')"
+                                            >
+                                                @csrf
+                                                @method('DELETE')
 
-    setTimeout(function () {
-        let message = document.getElementById('errorMessage');
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                    Delete
+                                                </button>
+                                            </form>
 
-        if (message) {
-            message.style.transition = 'opacity 0.5s';
-            message.style.opacity = '0';
+                                        </div>
+                                    </td>
+                                </tr>
 
-            setTimeout(function () {
-                message.remove();
-            }, 500);
-        }
-    }, 3000);
-</script>
+                            @endforeach
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                {{-- Pagination --}}
+                {{ $salaryMonths->links() }}
+
+            @else
+
+                <div class="text-center py-5">
+                    <h5 class="text-muted">No Salary Months Found</h5>
+
+                    <p class="text-muted">
+                        Start by adding your first salary month.
+                    </p>
+                </div>
+
+            @endif
+
+        </div>
+    </div>
+
+    {{-- Auto Hide Success and Error Messages --}}
+    <script>
+        setTimeout(function () {
+
+            let messages = [
+                document.getElementById('successMessage'),
+                document.getElementById('errorMessage')
+            ];
+
+            messages.forEach(function (message) {
+
+                if (message) {
+                    message.style.transition = 'opacity 0.5s';
+                    message.style.opacity = '0';
+
+                    setTimeout(function () {
+                        message.remove();
+                    }, 500);
+                }
+
+            });
+
+        }, 3000);
+    </script>
 
 @endsection

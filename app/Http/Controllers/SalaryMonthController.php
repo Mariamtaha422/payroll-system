@@ -138,12 +138,12 @@ class SalaryMonthController extends Controller
             SendSalaryEmail::dispatch(
                 $employee->id,
                 $salaryMonth->id
-            )->delay(now()->addMinutes($index));
+            )->delay(now()->addSeconds($index * 20));
         }
 
         return back()->with(
             'success',
-            $employees->count() . ' salary emails added to the queue. One email will be scheduled every minute.'
+            $employees->count() . ' salary emails added to the queue. One email will be scheduled every 20 seconds.'
         );
     }
 }

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,6 +17,7 @@
             min-height: 100vh;
         }
 
+        /* Sidebar */
         .sidebar {
             width: 250px;
             min-width: 180px;
@@ -44,10 +44,13 @@
             background-color: #bfc5ce;
         }
 
+        /* Sidebar Links */
         .sidebar .nav-link {
             color: #adb5bd;
             padding: 12px 18px;
-            border-radius: 5px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            position: relative;
         }
 
         .sidebar .nav-link:hover {
@@ -55,14 +58,40 @@
             color: white;
         }
 
+        /* Active Sidebar Link */
         .sidebar .nav-link.active {
             background-color: #3569b8;
             color: white;
+            font-weight: 600;
+            box-shadow: inset 4px 0 0 #8bb8ff;
         }
 
         .main-content {
             flex: 1;
             min-width: 0;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-stat-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .dashboard-stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        /* Dashboard Charts */
+        .dashboard-chart-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+        }
+
+        .dashboard-salary-chart-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
         }
 
         @media (max-width: 768px) {
@@ -80,6 +109,18 @@
 
             .sidebar-resizer {
                 display: none;
+            }
+
+            .main-content {
+                padding: 1rem !important;
+            }
+
+            .dashboard-chart-container {
+                height: 280px;
+            }
+
+            .dashboard-salary-chart-container {
+                height: 300px;
             }
         }
     </style>
@@ -118,43 +159,57 @@
                 @if (session('loginRole') == 'adminRole')
 
                     <li class="nav-item">
-                        <a href="{{ route('admin.index') }}" class="nav-link">
+                        <a href="{{ route('admin.index') }}"
+                           class="nav-link {{ request()->routeIs('admin.index') ? 'active' : '' }}"
+                           @if(request()->routeIs('admin.index')) aria-current="page" @endif>
                             Dashboard
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a href="{{ route('systemUsers.index') }}" class="nav-link">
+                        <a href="{{ route('systemUsers.index') }}"
+                           class="nav-link {{ request()->routeIs('systemUsers.*') ? 'active' : '' }}"
+                           @if(request()->routeIs('systemUsers.*')) aria-current="page" @endif>
                             System Users
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a href="{{ route('branches.index') }}" class="nav-link">
+                        <a href="{{ route('branches.index') }}"
+                           class="nav-link {{ request()->routeIs('branches.*') ? 'active' : '' }}"
+                           @if(request()->routeIs('branches.*')) aria-current="page" @endif>
                             Branches
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a href="{{ route('departments.index') }}" class="nav-link">
+                        <a href="{{ route('departments.index') }}"
+                           class="nav-link {{ request()->routeIs('departments.*') ? 'active' : '' }}"
+                           @if(request()->routeIs('departments.*')) aria-current="page" @endif>
                             Departments
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a href="{{ route('job-titles.index') }}" class="nav-link">
+                        <a href="{{ route('job-titles.index') }}"
+                           class="nav-link {{ request()->routeIs('job-titles.*') ? 'active' : '' }}"
+                           @if(request()->routeIs('job-titles.*')) aria-current="page" @endif>
                             Job Titles
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a href="{{ route('employees.index') }}" class="nav-link">
+                        <a href="{{ route('employees.index') }}"
+                           class="nav-link {{ request()->routeIs('employees.*') ? 'active' : '' }}"
+                           @if(request()->routeIs('employees.*')) aria-current="page" @endif>
                             Employees
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a href="{{ route('salaryMonths.index') }}" class="nav-link">
+                        <a href="{{ route('salaryMonths.index') }}"
+                           class="nav-link {{ request()->routeIs('salaryMonths.*') ? 'active' : '' }}"
+                           @if(request()->routeIs('salaryMonths.*')) aria-current="page" @endif>
                             Salary Months
                         </a>
                     </li>
@@ -162,7 +217,9 @@
                 @elseif (session('loginRole') == 'salaryEditorRole')
 
                     <li class="nav-item">
-                        <a href="{{ route('salaryEditor.index') }}" class="nav-link">
+                        <a href="{{ route('salaryEditor.index') }}"
+                           class="nav-link {{ request()->routeIs('salaryEditor.*') ? 'active' : '' }}"
+                           @if(request()->routeIs('salaryEditor.*')) aria-current="page" @endif>
                             Salary Editor
                         </a>
                     </li>
@@ -243,7 +300,6 @@
 
         alerts.forEach(function (alert) {
 
-            // Add Close Button
             if (!alert.querySelector('.btn-close')) {
 
                 alert.classList.add('alert-dismissible', 'fade', 'show');
@@ -261,7 +317,6 @@
                 alert.appendChild(closeButton);
             }
 
-            // Auto Hide After 3 Seconds
             setTimeout(function () {
 
                 alert.style.transition = 'opacity 0.5s ease';
@@ -277,6 +332,9 @@
 
     });
 </script>
+
+{{-- Page Specific Scripts --}}
+@stack('scripts')
 
 </body>
 </html>

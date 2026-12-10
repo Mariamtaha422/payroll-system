@@ -1,72 +1,114 @@
-
 @extends('layouts.app')
 
-@section('content')
-<div class="container">
-    <h2>Departments</h2>
+@section('title', 'Departments')
 
+@section('content')
+
+    {{-- Page Header --}}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Departments</h2>
+            <p class="text-muted mb-0">Manage your company departments</p>
+        </div>
+
+        <a href="{{ route('departments.create') }}" class="btn btn-primary">
+            + Add New Department
+        </a>
+    </div>
+
+    {{-- Success Message --}}
     @if (session('success'))
         <div class="alert alert-success">
             {{ session('success') }}
         </div>
     @endif
 
-    <a href="{{ route('departments.create') }}" class="btn btn-primary mb-3">
-        Add New Department
-    </a>
+    {{-- Departments Table --}}
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
 
-    <table class="table table-bordered table-striped">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Department Name</th>
-                <th>Branch</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+            @if ($departments->count() > 0)
 
-        <tbody>
-            @forelse ($departments as $department)
-                <tr>
-                    <td>{{ $department->id }}</td>
-                    <td>{{ $department->departmentName }}</td>
-                    <td>{{ $department->branch->branchName }}</td>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
 
-                    <td>
-                        <a href="{{ route('departments.show', $department->id) }}"
-                           class="btn btn-info btn-sm">
-                            View
-                        </a>
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Department Name</th>
+                                <th>Branch</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
 
-                        <a href="{{ route('departments.edit', $department->id) }}"
-                           class="btn btn-warning btn-sm">
-                            Edit
-                        </a>
+                        <tbody>
+                            @foreach ($departments as $department)
 
-                        <form action="{{ route('departments.destroy', $department->id) }}"
-                              method="POST"
-                              class="d-inline">
-                            @csrf
-                            @method('DELETE')
+                                <tr>
+                                    <td>{{ $department->id }}</td>
 
-                            <button type="submit"
-                                    class="btn btn-danger btn-sm"
-                                    onclick="return confirm('Are you sure?')">
-                                Delete
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="4" class="text-center">
-                        No departments found.
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+                                    <td class="fw-semibold">
+                                        {{ $department->departmentName }}
+                                    </td>
 
-    {{ $departments->links() }}
-</div>
+                                    <td>
+                                        {{ $department->branch?->branchName }}
+                                    </td>
+
+                                    <td>
+                                        <a href="{{ route('departments.show', $department->id) }}"
+                                           class="btn btn-sm btn-info text-white">
+                                            View
+                                        </a>
+
+                                        <a href="{{ route('departments.edit', $department->id) }}"
+                                           class="btn btn-sm btn-warning">
+                                            Edit
+                                        </a>
+
+                                        <form action="{{ route('departments.destroy', $department->id) }}"
+                                              method="POST"
+                                              class="d-inline">
+
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-danger"
+                                                    onclick="return confirm('Are you sure you want to delete this department?')">
+                                                Delete
+                                            </button>
+
+                                        </form>
+                                    </td>
+                                </tr>
+
+                            @endforeach
+                        </tbody>
+
+                    </table>
+                </div>
+
+                {{-- Pagination --}}
+                {{ $departments->links() }}
+
+            @else
+
+                <div class="text-center py-5">
+                    <h5 class="text-muted">No departments found</h5>
+
+                    <p class="text-muted">
+                        Start by adding your first department.
+                    </p>
+
+                    <a href="{{ route('departments.create') }}" class="btn btn-primary">
+                        Add New Department
+                    </a>
+                </div>
+
+            @endif
+
+        </div>
+    </div>
+
 @endsection
